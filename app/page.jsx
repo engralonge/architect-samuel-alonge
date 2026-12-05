@@ -1,172 +1,82 @@
-﻿import ContactForm from "@/components/ContactForm";
-import HeroSlideshow from "@/components/HeroSlideshow";
-import Image from "next/image";
-import NativeImage from "@/components/NativeImage";
-import ContactDetails from "@/components/ContactDetails";
 import Link from "next/link";
-import { Suspense } from "react";
-import {
-  gloryDomeImages,
-  insights,
-  processSteps,
-  sectors,
-  selectedVisuals,
-  services
-} from "@/data/site";
-import { flagship, profile } from "@/data/site";
+import { ArrowRight } from "lucide-react";
+import HeroSlideshow from "@/components/HeroSlideshow";
+import ProjectCard from "@/components/ProjectCard";
+import CredentialsStrip from "@/components/CredentialsStrip";
+import ClientsStrip from "@/components/ClientsStrip";
+import ContactSection from "@/components/ContactSection";
+import { company, featuredProjects, partners, processSteps, projects, services } from "@/data/site";
 
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <HeroSlideshow />
 
-      <section id="profile" className="bg-white px-5 pb-20 pt-8 md:px-8 lg:pb-28">
+      <section id="about" className="bg-white px-5 pb-20 pt-16 md:px-8 lg:pb-28">
         <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <p className="section-label">Profile</p>
-          <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-            <div>
-              <h2 className="font-display text-4xl leading-tight md:text-6xl">
-                A calm architectural mind for high-stakes buildings.
-              </h2>
-              <p className="mt-8 max-w-3xl text-lg leading-8 text-accl-muted">
-                {profile.copy}
-              </p>
+          <p className="section-label">About Crystal Stairs</p>
+          <div>
+            <h2 className="font-display text-4xl leading-tight md:text-6xl">Design, procurement and project management under one practice.</h2>
+            <p className="mt-8 max-w-3xl text-lg leading-8 text-accl-muted">{company.story[0]}</p>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-accl-muted">{company.story[1]}</p>
+            <Link href="/about-us" className="mt-8 inline-flex min-h-11 items-center gap-3 border-b border-accl-brick text-sm text-accl-brick">About the company <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </div>
+        <div className="mx-auto mt-16 max-w-[1480px]"><CredentialsStrip /></div>
+      </section>
+
+      <section id="work" className="bg-accl-paper px-5 py-20 md:px-8 lg:py-28">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className="section-label">Featured Projects</p>
+              <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">From a 100,000-seat auditorium to regulatory headquarters.</h2>
             </div>
-            <aside className="border border-accl-line bg-accl-paper p-8">
-              {profile.portrait ? <NativeImage src={profile.portrait} alt="Architect Samuel Alonge" width={1712} height={1692} sizes="(max-width: 767px) 271px, 296px" quality={90} className="mb-6 !max-w-[296px]" /> : null}
-              <p className="font-display text-2xl leading-snug">
-                {profile.brandLine}
-              </p>
-            </aside>
+            <Link href="/projects" className="inline-flex min-h-11 items-center gap-3 border-b border-accl-brick text-sm text-accl-brick">All {projects.length} projects <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {featuredProjects.map((project, index) => <div key={project.slug} className={index === 0 ? "lg:col-span-2 lg:row-span-2" : ""}><ProjectCard project={project} featured={index === 0} /></div>)}
           </div>
         </div>
       </section>
 
-      <section id="approach" className="bg-accl-paper px-5 py-20 md:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="section-label">Approach</p>
-            <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">
-              Design decisions should be backed by evidence, not just taste.
-            </h2>
-            <p className="mt-8 text-lg leading-8 text-accl-muted">
-              This advisory layer helps clients test the brief, understand long-term value, and make smarter
-              decisions about land, form, movement, maintenance, and experience.
-            </p>
+      <section id="services" className="bg-accl-ink px-5 py-20 text-white md:px-8 lg:py-28">
+        <div className="mx-auto max-w-[1480px]">
+          <div className="max-w-3xl">
+            <p className="section-label text-accl-warm">Services</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">One team from brief to handover.</h2>
           </div>
-          <div className="grid gap-px bg-accl-line md:grid-cols-3">
-            {insights.map((item) => (
-              <article key={item.title} className="min-h-80 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-soft">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accl-brick">{item.number}</span>
-                <h3 className="mt-16 font-display text-3xl leading-tight">{item.title}</h3>
-                <p className="mt-6 leading-7 text-accl-muted">{item.copy}</p>
+          <div className="mt-12 grid border border-white/15 md:grid-cols-2 lg:grid-cols-5">
+            {services.map((service) => (
+              <article key={service.slug} className="border-b border-white/15 p-7 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <span className="text-xs font-semibold uppercase tabular-nums tracking-[0.2em] text-accl-warm">{service.number}</span>
+                <h3 className="mt-10 font-display text-2xl leading-tight">{service.title}</h3>
+                <p className="mt-5 text-sm leading-7 text-white/75">{service.copy}</p>
               </article>
             ))}
           </div>
+          <Link href="/services" className="mt-10 inline-flex min-h-11 items-center gap-3 border-b border-accl-warm text-sm text-accl-warm hover:text-white">Our services in detail <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="bg-white px-5 py-20 md:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div className="order-2 grid gap-4 lg:order-1">
-            {gloryDomeImages[0] ? <NativeImage src={gloryDomeImages[0].src} alt={gloryDomeImages[0].alt} width={gloryDomeImages[0].width} height={gloryDomeImages[0].height} sizes="(max-width: 1023px) 100vw, 50vw" /> : null}
-            <div className="grid gap-4 md:grid-cols-2">
-              {gloryDomeImages.slice(1).map((image) => (
-                <NativeImage key={image.src} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 767px) 100vw, 25vw" />
-              ))}
-            </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <p className="section-label">Flagship Proof Point</p>
-            <h2 id="work" tabIndex={-1} className="mt-5 font-display text-4xl leading-tight md:text-6xl">{flagship.title}</h2>
-            <p className="mt-8 text-lg leading-8 text-accl-muted">
-              {flagship.summary}
-            </p>
-            {/* TODO: approved project credits and Samuel's exact role. */}
-            <Link href="/projects/dunamis-glory-dome" className="mt-8 inline-block border-b border-accl-brick py-3 text-sm text-accl-brick">Study the project</Link>
-            <div className="mt-10 grid gap-4">
-              {[
-                ["Landmark Scale", "A high-capacity worship environment with strong civic and spiritual presence."],
-                ["Movement & Visibility", "Arrival, circulation, congregation flow, and sightlines shape the experience."],
-                ["Long-Term Value", "Early design decisions protect dignity, maintenance, and construction intent."]
-              ].map(([title, copy]) => (
-                <article key={title} className="border border-accl-line bg-accl-paper p-5">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-accl-brick">{title}</h3>
-                  <p className="mt-3 leading-7 text-accl-muted">{copy}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-accl-ink px-5 py-20 text-white md:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1480px]">
-          <div className="max-w-3xl">
-            <p className="section-label text-accl-warm">Project Sectors</p>
-            <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">
-              Focused where architecture must perform and inspire.
-            </h2>
-          </div>
-          <div className="mt-12 grid border border-white/15 md:grid-cols-4">
-            {sectors.map((sector) => (
-              <article key={sector.title} className="border-b border-white/15 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-accl-warm">{sector.title}</h3>
-                <p className="mt-5 leading-7 text-white/68">{sector.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="bg-accl-paper px-5 py-20 md:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[0.32fr_1fr]">
-          <p className="section-label">Services</p>
-          <div className="grid gap-6 md:grid-cols-3">
-            {services.map((service) => (
-              <article key={service.title} className="min-h-[420px] border border-accl-line bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-soft">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accl-brick">{service.number}</span>
-                <h3 className="mt-16 font-display text-2xl leading-tight xl:text-3xl">{service.title}</h3>
-                <p className="mt-6 leading-7 text-accl-muted">{service.copy}</p>
-                <ul className="mt-8 grid gap-3 border-t border-accl-line pt-6 text-sm text-accl-muted">
-                  {service.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <p className="section-label">Clients</p>
+          <div>
+            <h2 className="max-w-3xl font-display text-4xl leading-tight md:text-5xl">Trusted by public institutions, healthcare providers and faith organisations.</h2>
+            <div className="mt-10"><ClientsStrip /></div>
+            <p className="mt-8 max-w-3xl text-sm leading-7 text-accl-muted">{partners[0].note}</p>
           </div>
         </div>
       </section>
-
-      {selectedVisuals.length > 0 ? <section className="bg-white px-5 py-20 md:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1480px]">
-          <div className="mb-12 max-w-4xl">
-            <p className="section-label">Selected Visual Language</p>
-            <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">
-              Monumental scale, warm detail, disciplined form.
-            </h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {selectedVisuals.map((visual) => (
-              <figure key={visual.title} className="group">
-                <div className="aspect-[4/5] overflow-hidden bg-accl-paper">
-                  <Image className="h-full w-full object-cover transition duration-700 group-hover:scale-105" src={visual.image} alt={visual.title} width={800} height={1000} sizes="(max-width: 767px) 100vw, 33vw" />
-                </div>
-                <figcaption className="mt-4 text-sm text-accl-muted">{visual.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section> : null}
 
       <section className="bg-accl-paper px-5 py-20 md:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[0.32fr_1fr]">
-          <p className="section-label">Process</p>
+          <p className="section-label">How we work</p>
           <ol className="grid gap-0 border-t border-accl-line">
             {processSteps.map((step, index) => (
               <li key={step.title} className="grid gap-5 border-b border-accl-line py-8 md:grid-cols-[90px_0.45fr_1fr]">
-                <span className="font-display text-4xl text-accl-brick">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-sans text-3xl font-light tabular-nums text-accl-brick">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="text-xl font-semibold">{step.title}</h3>
                 <p className="leading-8 text-accl-muted">{step.copy}</p>
               </li>
@@ -175,21 +85,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="bg-white px-5 py-20 md:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-[0.86fr_1fr]">
-          <div>
-            <p className="section-label">Private Consultation</p>
-            <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">
-              Prepare a clear project brief before the first conversation.
-            </h2>
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-accl-muted">
-              Tell us about your project. Call us, send an email, or continue the conversation on WhatsApp.
-            </p>
-            <div className="mt-8"><ContactDetails /></div>
-          </div>
-          <Suspense fallback={<div className="min-h-[560px]" aria-label="Consultation form" />}><ContactForm /></Suspense>
-        </div>
-      </section>
+      <ContactSection />
     </main>
   );
 }
