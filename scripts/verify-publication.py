@@ -1,6 +1,7 @@
 """Check real HTTP responses with standard-library HTML/XML parsers. No messages sent."""
 
 import argparse
+import os
 from html.parser import HTMLParser
 import json
 import struct
@@ -9,7 +10,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-PRODUCTION = "https://architect-samuel-alonge.vercel.app"
+PRODUCTION = (os.environ.get("NEXT_PUBLIC_SITE_URL") or "https://crystalstairsltd.com").rstrip("/")
 PATHS = ["/", "/projects", "/projects/dunamis-glory-dome", "/services", "/about-us", "/people", "/contact"]
 
 
