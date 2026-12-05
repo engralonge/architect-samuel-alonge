@@ -29,7 +29,7 @@ export default function ProjectGallery({ images, title }) {
   if (!images.length) return null;
   return (
     <>
-      <div style={{ "--gallery-width": "723px" }} className="native-gallery mx-auto grid w-full items-start gap-8 md:grid-cols-2">
+      <div style={{ "--gallery-width": "1200px" }} className="native-gallery mx-auto grid w-full items-start gap-8 md:grid-cols-2">
         {images.map((photo, index) => <figure key={photo.src} className={index === 0 ? "md:col-span-2" : ""}>
           <button type="button" aria-haspopup="dialog" aria-label={`Open gallery image ${index + 1}: ${photo.alt}`} onClick={(event) => { opener.current = event.currentTarget; setActive(index); }} style={{ maxWidth: photo.width }} className="group relative block w-full text-left">
             <NativeImage src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={`(max-width: ${photo.width}px) 100vw, ${photo.width}px`} className="transition-opacity group-hover:opacity-90" />
