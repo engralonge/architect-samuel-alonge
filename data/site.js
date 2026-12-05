@@ -343,7 +343,7 @@ export const projects = [
     type: "Residential building",
     location: "Wuye District, Abuja",
     client: null,
-    year: "2021",
+    year: "2018–2020",
     period: "2018–2020",
     status: null,
     role: "Architect",

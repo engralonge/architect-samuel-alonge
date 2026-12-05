@@ -23,7 +23,7 @@ export default async function ProjectPage({ params }) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   const [photo, ...rest] = project.images;
-  const meta = [["Location", project.location], ["Year", project.year], ["Client", project.client], ["Status", project.status]].filter(([, value]) => value);
+  const meta = [["Location", project.location], [project.period ? "Period" : "Year", project.period || project.year], ["Client", project.client], ["Status", project.status]].filter(([, value]) => value);
   const sameSector = projects.filter((item) => item.slug !== slug && item.sector === project.sector);
   const related = [...sameSector, ...projects.filter((item) => item.slug !== slug && item.featured && item.sector !== project.sector)].slice(0, 3);
   const enquiryHref = `/contact?project=${encodeURIComponent(project.slug)}#contact`;
