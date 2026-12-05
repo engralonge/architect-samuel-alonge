@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 PRODUCTION = "https://architect-samuel-alonge.vercel.app"
-PATHS = ["/", "/projects", "/projects/dunamis-glory-dome", "/about-us", "/people"]
+PATHS = ["/", "/projects", "/projects/dunamis-glory-dome", "/services", "/about-us", "/people", "/contact"]
 
 
 class PageHead(HTMLParser):
