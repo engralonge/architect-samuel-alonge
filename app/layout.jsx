@@ -24,7 +24,7 @@ const structuredData = {
   legalName: company.legalName,
   description: "Architecture, project management and procurement consultancy in Abuja, Nigeria.",
   url: siteUrl,
-  logo: new URL("/apple-touch-icon.png", siteUrl).href,
+  logo: new URL("/images/crystal-stairs-logo.png", siteUrl).href,
   image: new URL(shareImage.src, siteUrl).href,
   foundingDate: company.established,
   email: contactDetails.email,

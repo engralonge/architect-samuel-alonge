@@ -25,8 +25,8 @@ export const company = {
 };
 
 export const contactDetails = {
-  email: "crystalstairsltd.ng@gmail.com",
-  emails: ["crystalstairsltd.ng@gmail.com", "Stairways2023@gmail.com"],
+  email: "meet@crystalstairsltd.com",
+  emails: ["meet@crystalstairsltd.com"],
   phone: "+2349050000040",
   phoneDisplay: "+234 905 000 0040",
   phones: [

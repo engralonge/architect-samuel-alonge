@@ -19,7 +19,7 @@ The site is company-focused: Arc. Samuel Akins Alonge appears as Practice Lead o
 - Design concepts carry generic names with no client or location.
 - Never add contract sums, bank details, CAC director/shareholder data, CVs, certificates or MoU terms.
 - `app/api/contact/route.js` validates requests and returns 503 without storing or sending anything.
-  The form prepares an email (to crystalstairsltd.ng@gmail.com, cc Stairways2023@gmail.com) or a WhatsApp draft.
+  The form prepares an email (to meet@crystalstairsltd.com) or a WhatsApp draft.
 - Regenerate the 1200x630 share image with `node scripts/generate-share-image.mjs` (needs Google Fonts access).
 - The public site is [https://crystalstairsltd.com](https://crystalstairsltd.com). Canonical, Open Graph, Twitter, JSON-LD, sitemap and robots URLs all come from `siteUrl` in `lib/metadata.js`, which reads `NEXT_PUBLIC_SITE_URL` and falls back to that origin.
 - Production deploys from `main` and are indexable. Preview deployments are noindex/nofollow.
