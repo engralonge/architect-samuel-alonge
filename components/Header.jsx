@@ -36,8 +36,7 @@ export default function Header() {
       <header className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-md transition-colors ${scrolled ? "bg-accl-ink/95" : "bg-black/60"}`}>
         <div className={`mx-auto flex max-w-[1480px] items-center justify-between px-5 transition-all md:px-8 ${scrolled ? "py-2" : "py-4"}`}>
           <Link href="/" className="flex items-center gap-3">
-            <BrandMark className="border-white/70" />
-            <span className="text-xs uppercase tracking-[0.12em]">Crystal Stairs Ltd</span>
+            <BrandMark priority />
             <span className="sr-only"> home</span>
           </Link>
           <button ref={trigger} type="button" aria-expanded={open} aria-controls="site-navigation" aria-haspopup="dialog" onClick={() => setOpen(true)} className="flex min-h-11 items-center gap-3 px-2 text-xs uppercase tracking-[0.18em] hover:text-accl-warm">

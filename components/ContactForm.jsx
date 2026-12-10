@@ -44,7 +44,7 @@ export default function ContactForm() {
       </div>
       <p className="text-xs leading-6 text-accl-muted">We will open a draft in your email or WhatsApp app. Please review and send it there.</p>
       {draft ? <div className="flex flex-wrap gap-5 text-sm underline underline-offset-4"><a href={draft.email}>Open email draft</a><a href={draft.whatsapp} target="_blank" rel="noopener noreferrer">Open WhatsApp draft</a></div> : null}
-      <noscript><p>Contact us at <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>, <a href={`mailto:${contactDetails.emails[1]}`}>{contactDetails.emails[1]}</a> or <a href={`https://wa.me/${contactDetails.whatsapp}`}>WhatsApp</a>.</p></noscript>
+      <noscript><p>Contact us at <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a> or <a href={`https://wa.me/${contactDetails.whatsapp}`}>WhatsApp</a>.</p></noscript>
       <p role="status" aria-live="polite" aria-atomic="true" className="min-h-6 text-sm leading-6 text-accl-ink">{message}</p>
     </form>
   );

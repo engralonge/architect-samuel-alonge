@@ -24,5 +24,5 @@ export async function POST(request) {
   }
   // TODO: connect the owner-approved inbox, add delivery protection and test receipt.
   // Do not store, log, or claim delivery while the destination is unconfigured.
-  return Response.json({ error: "Please email crystalstairsltd.ng@gmail.com or call +234 905 000 0040 to discuss your project." }, { status: 503 });
+  return Response.json({ error: "Please email meet@crystalstairsltd.com or call +234 905 000 0040 to discuss your project." }, { status: 503 });
 }

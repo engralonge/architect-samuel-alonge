@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="bg-accl-ink text-white">
       <div className="mx-auto grid max-w-[1480px] gap-12 px-5 py-16 md:grid-cols-[1.2fr_0.7fr_1.1fr] md:px-8 lg:py-24">
         <div>
-          <div className="mb-6 flex items-center gap-3 text-accl-warm"><BrandMark /><p className="text-xs uppercase tracking-[0.32em]">Crystal Stairs Ltd</p></div>
+          <div className="mb-6 flex items-center"><BrandMark /></div>
           <h2 className="max-w-xl font-display text-4xl leading-tight md:text-5xl">Architecture, project management and procurement — from brief to handover.</h2>
           <Link href="/contact" className="mt-8 inline-flex min-h-11 items-center gap-3 border-b border-accl-warm text-sm text-accl-warm hover:text-white">Discuss your project <ArrowRight size={18} aria-hidden="true" /></Link>
           <p className="mt-10 text-xs uppercase leading-6 tracking-[0.16em] text-white/60">{company.rcNumber} · ARCON {company.arcon} · ACAN {company.acan}</p>
